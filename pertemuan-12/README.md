@@ -7,4 +7,4 @@ seperti pada P11.
 lain dan sebelum keluaran HTML.
 5. Memahami Pengiriman Data Formulir Menggunakan POST : halaman dapat ditampilkan tanpa menjalankan
 pemrosesan formulir. dan dijalankan dengan metode post.
-6.
+6.Mengambil dan Menormalisasi Data Formulir : Kata yang awalnya di spasi dan akhir di spasi menjadi tanpa spasi.
