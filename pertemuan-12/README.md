@@ -3,3 +3,5 @@
 seperti pada P11.
 2. Menyalin dan Memeriksa Struktur Direktori pertemuan - 12.
 3. Memeriksa Ketersediaan Basis Data dan Tabel Kontak : basis data db_pwd_nim dan tabel tbl_kontak_nim tersedia. Periksa kesesuaian sembilan atribut tabel, primary key, dan AUTO_INCREMENT .
+4. Mengaktifkan Session pada Halaman Utama : Session start ditulis ditulis sebelum pemanggilan berkas
+lain dan sebelum keluaran HTML.
