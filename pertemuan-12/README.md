@@ -14,3 +14,6 @@ serta pesan kosong atau melebihi batas karakter.
 8. Mengolah Pilihan Checkbox dan Menyiapkan Nilai Data : formulir dengan memilih satu topik dan kemudian dua topik. pilihan yang diproses hanya berasal dari nilai HTML atau CSS.
 9. Menguji Validasi dan Normalisasi Data Formulir : Pengujian menunjukkan bahwa PHP dapat membedakan data yang valid dan tidak valid. Data yang memenuhi ketentuan tidak menghasilkan pesan kesalahan, sedangkan data yang tidak memenuhi ketentuan, seperti nama terlalu pendek, email tidak valid, atau semester di luar rentang, menghasilkan pesan sesuai aturan yang dilanggar. Dengan demikian, validasi sisi peladen tetap berfungsi meskipun validasi JavaScript dinonaktifkan sementara.
 10. Menentukan Kueri INSERT pada Tabel Kontak : nama tabel dan delapan kolom sesuai dengan struktur tbl_kontak_nim pada phpMyAdmin.
+11. Menyiapkan Statement Menggunakan mysqli_prepare() : Periksa bahwa mysqli_prepare($koneksi, $sqlInsert) memakai $koneksi dan $sqlInsert.
+Periksa cabang else untuk kegagalan prepare: ada $_SESSION["form_errors"], $_SESSION["old_input"] = $oldInput;, dan unset($_SESSION["status_validasi"]).
+12. 

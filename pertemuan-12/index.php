@@ -68,10 +68,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 			$errors[] = "Pilih minimal satu topik yang diminati.";
 			}
 
-	// Checkbox dapat mengirimkan lebih dari satu nilai.
-	if (!is_array($minat)) {
-		$minat = [];
-	}
 
 			// Validasi nama.
 		if (strlen($nama) < 3 || strlen($nama) > 50) {
@@ -116,17 +112,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 		}
 
-	// Menyimpan semua data formulir ke dalam satu larik asosiatif di session.
-	$_SESSION["form_data"] = [
-		"nama"         => $nama,
-		"email"        => $email,
-		"semester"     => $semesterForm,
-		"tanggal"      => $tanggal,
-		"jenis_pesan"  => $jenisPesan,
-		"minat"        => $minat,
-		"prodi"        => $prodi,
-		"pesan"        => $pesan,
-	];
+	/// Menyimpan input untuk ditampilkan kembali jika validasi gagal.
+$oldInput = [
+"nama" => $nama,
+"email" => $email,
+"semester" => $semesterForm,
+"tanggal" => $tanggal,
+"jenis_pesan" => $jenisPesan,
+"minat" => $minatValid,
+"prodi" => $prodi,
+"pesan" => $pesan
+];
+
 
 	// Menggabungkan pilihan minat menjadi satu teks.
 	$minat = implode(", ", $minatValid);
@@ -135,6 +132,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		$sqlInsert = "INSERT INTO tbl_kontak_nim
 		(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+		$stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+			$stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+		if ($stmt) {
+			// E.3 (bind_param), E.4 (execute), dan E.5 (close) ditulis di sini.
+		} else {
+			$_SESSION["form_errors"] = [
+				"Kueri penyimpanan data gagal disiapkan."
+			];
+			$_SESSION["old_input"] = $oldInput;
+			unset($_SESSION["status_validasi"]);
+		}
 
 	// PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML.
 	header("Location: index.php#contact");
