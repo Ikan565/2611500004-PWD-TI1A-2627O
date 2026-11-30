@@ -8,3 +8,6 @@ lain dan sebelum keluaran HTML.
 5. Memahami Pengiriman Data Formulir Menggunakan POST : halaman dapat ditampilkan tanpa menjalankan
 pemrosesan formulir. dan dijalankan dengan metode post.
 6.Mengambil dan Menormalisasi Data Formulir : Kata yang awalnya di spasi dan akhir di spasi menjadi tanpa spasi.
+7. Menerapkan Validasi Sisi Peladen : Pengujian masukan memenuhi dan tidak memenuhi
+ketentuan, seperti nama terlalu pendek, format email tidak valid, semester di luar rentang, tanggal tidak valid,
+serta pesan kosong atau melebihi batas karakter.
