@@ -12,3 +12,4 @@ pemrosesan formulir. dan dijalankan dengan metode post.
 ketentuan, seperti nama terlalu pendek, format email tidak valid, semester di luar rentang, tanggal tidak valid,
 serta pesan kosong atau melebihi batas karakter.
 8. Mengolah Pilihan Checkbox dan Menyiapkan Nilai Data : formulir dengan memilih satu topik dan kemudian dua topik. pilihan yang diproses hanya berasal dari nilai HTML atau CSS.
+9. Menguji Validasi dan Normalisasi Data Formulir : Pengujian menunjukkan bahwa PHP dapat membedakan data yang valid dan tidak valid. Data yang memenuhi ketentuan tidak menghasilkan pesan kesalahan, sedangkan data yang tidak memenuhi ketentuan, seperti nama terlalu pendek, email tidak valid, atau semester di luar rentang, menghasilkan pesan sesuai aturan yang dilanggar. Dengan demikian, validasi sisi peladen tetap berfungsi meskipun validasi JavaScript dinonaktifkan sementara.
