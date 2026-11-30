@@ -17,6 +17,10 @@ serta pesan kosong atau melebihi batas karakter.
 11. Menyiapkan Statement Menggunakan mysqli_prepare() : Periksa bahwa mysqli_prepare($koneksi, $sqlInsert) memakai $koneksi dan $sqlInsert.
 Periksa cabang else untuk kegagalan prepare: ada $_SESSION["form_errors"], $_SESSION["old_input"] = $oldInput;, dan unset($_SESSION["status_validasi"]).
 12. Mengikat Parameter Menggunakan mysqli_stmt_bind_param() : Jumlah tipe data (8) sama dengan jumlah variabel (8) dan jumlah placeholder (8): [sesuai / tidak sesuai].
-- Tipe `i` dipakai untuk semester (`$semesterValid`), tipe `s` untuk tujuh parameter lain: [sesuai / tidak sesuai].
-- Urutan variabel sama dengan urutan kolom pada INSERT: [sesuai / tidak sesuai].
-- Halaman tetap dapat dibuka tanpa error PHP: [isi sesuai hasil Anda].
+- Tipe `i` dipakai untuk semester (`$semesterValid`), tipe `s` untuk tujuh parameter lain: sesuai
+- Urutan variabel sama dengan urutan kolom pada INSERT: sesuai 
+- Halaman tetap dapat dibuka tanpa error PHP
+13. Menjalankan Kueri Menggunakan mysqli_stmt_execute()
+ - `mysqli_stmt_execute()` dipanggil dan hasilnya diperiksa dengan `if`: sesuai 
+- Penanganan session untuk kondisi berhasil dan gagal: sesuai 
+- Halaman tetap dapat dibuka tanpa error PHP
