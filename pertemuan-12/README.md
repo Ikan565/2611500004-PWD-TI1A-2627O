@@ -11,3 +11,4 @@ pemrosesan formulir. dan dijalankan dengan metode post.
 7. Menerapkan Validasi Sisi Peladen : Pengujian masukan memenuhi dan tidak memenuhi
 ketentuan, seperti nama terlalu pendek, format email tidak valid, semester di luar rentang, tanggal tidak valid,
 serta pesan kosong atau melebihi batas karakter.
+8. Mengolah Pilihan Checkbox dan Menyiapkan Nilai Data : formulir dengan memilih satu topik dan kemudian dua topik. pilihan yang diproses hanya berasal dari nilai HTML atau CSS.

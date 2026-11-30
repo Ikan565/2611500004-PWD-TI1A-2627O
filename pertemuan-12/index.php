@@ -53,6 +53,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 			? trim($_POST["pesan"])
 			: "";
 
+			// Mengambil data checkbox.
+			$minatInput = $_POST["minat"] ?? [];
+			$minatValid = [];
+			if (is_array($minatInput)) {
+			foreach ($minatInput as $pilihan) {
+			if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+			$minatValid[] = $pilihan;
+			}
+			}
+			}
+			// Validasi topik yang diminati.
+			if (count($minatValid) === 0) {
+			$errors[] = "Pilih minimal satu topik yang diminati.";
+			}
+
 	// Checkbox dapat mengirimkan lebih dari satu nilai.
 	if (!is_array($minat)) {
 		$minat = [];
@@ -112,6 +127,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		"prodi"        => $prodi,
 		"pesan"        => $pesan,
 	];
+
+	// Menggabungkan pilihan minat menjadi satu teks.
+	$minat = implode(", ", $minatValid);
 
 	// PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML.
 	header("Location: index.php#contact");
