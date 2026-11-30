@@ -24,3 +24,5 @@ Periksa cabang else untuk kegagalan prepare: ada $_SESSION["form_errors"], $_SES
  - `mysqli_stmt_execute()` dipanggil dan hasilnya diperiksa dengan `if`: sesuai 
 - Penanganan session untuk kondisi berhasil dan gagal: sesuai 
 - Halaman tetap dapat dibuka tanpa error PHP
+14. Memeriksa Hasil Eksekusi dan Menutup Statement : mysqli_stmt_close($stmt) ditulis
+setelah pemeriksaan hasil eksekusi,

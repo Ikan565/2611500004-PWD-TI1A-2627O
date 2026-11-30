@@ -174,6 +174,7 @@ $oldInput = [
 			$_SESSION["old_input"] = $oldInput;
 			unset($_SESSION["status_validasi"]);
 		}
+		mysqli_stmt_close($stmt);	
 
 	// PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML.
 	header("Location: index.php#contact");
