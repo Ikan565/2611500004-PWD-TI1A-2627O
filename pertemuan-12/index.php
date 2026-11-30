@@ -134,10 +134,23 @@ $oldInput = [
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 		$stmt = mysqli_prepare($koneksi, $sqlInsert);
 
-			$stmt = mysqli_prepare($koneksi, $sqlInsert);
-
+			
 		if ($stmt) {
 			// E.3 (bind_param), E.4 (execute), dan E.5 (close) ditulis di sini.
+			// Mengikat nilai ke parameter kueri.
+			// Mengikat nilai ke parameter kueri.
+			mysqli_stmt_bind_param(
+				$stmt,
+				"ssisssss",
+				$nama,
+				$email,
+				$semesterValid,
+				$tanggal,
+				$jenisPesan,
+				$minat,
+				$prodi,
+				$pesan
+			);
 		} else {
 			$_SESSION["form_errors"] = [
 				"Kueri penyimpanan data gagal disiapkan."

@@ -16,4 +16,7 @@ serta pesan kosong atau melebihi batas karakter.
 10. Menentukan Kueri INSERT pada Tabel Kontak : nama tabel dan delapan kolom sesuai dengan struktur tbl_kontak_nim pada phpMyAdmin.
 11. Menyiapkan Statement Menggunakan mysqli_prepare() : Periksa bahwa mysqli_prepare($koneksi, $sqlInsert) memakai $koneksi dan $sqlInsert.
 Periksa cabang else untuk kegagalan prepare: ada $_SESSION["form_errors"], $_SESSION["old_input"] = $oldInput;, dan unset($_SESSION["status_validasi"]).
-12. 
+12. Mengikat Parameter Menggunakan mysqli_stmt_bind_param() : Jumlah tipe data (8) sama dengan jumlah variabel (8) dan jumlah placeholder (8): [sesuai / tidak sesuai].
+- Tipe `i` dipakai untuk semester (`$semesterValid`), tipe `s` untuk tujuh parameter lain: [sesuai / tidak sesuai].
+- Urutan variabel sama dengan urutan kolom pada INSERT: [sesuai / tidak sesuai].
+- Halaman tetap dapat dibuka tanpa error PHP: [isi sesuai hasil Anda].
