@@ -26,3 +26,19 @@ Periksa cabang else untuk kegagalan prepare: ada $_SESSION["form_errors"], $_SES
 - Halaman tetap dapat dibuka tanpa error PHP
 14. Memeriksa Hasil Eksekusi dan Menutup Statement : mysqli_stmt_close($stmt) ditulis
 setelah pemeriksaan hasil eksekusi,
+15. Menguji PRG, Flash Message, dan Old Input :Pengujian data valid (PRG dan flash message)**
+- Data yang diisi: Nama "siBudi", email "budi@gmail.com", semester 1, tanggal 2025-12-12, jenis pesan "saran", minat HTML dan CSS, prodi Teknik informatika, pesan "si budi beli ikan".
+- Pesan yang muncul: "Data berhasil disimpan ke database." (kotak hijau).
+- Peramban kembali ke bagian `#contact`: ya.
+- Record baru di `tbl_kontak_2611500004` (ID: [isi ID]): ada, nilai setiap kolom sesuai data yang dikirim (kolom `minat` berisi "HTML, CSS").
+- Data baru tampil pada bagian "Data Kontak dari Basis Data": ya.
+- Setelah muat ulang, data tidak terkirim ulang dan tidak ada record ganda
+
+### Pemeriksaan Kode Penanganan Kegagalan INSERT
+- Cabang `else` pada `mysqli_stmt_execute()` menyimpan pesan "Data gagal disimpan ke database." dan `old_input` ke session.
+- Kegagalan INSERT tidak dipaksakan dengan mengubah atau menghapus struktur basis data, sehingga dicatat sebagai pemeriksaan kode, bukan pengujian kegagalan yang berhasil dilakukan.
+
+### Masalah dan Perbaikan
+- Kurung `}` pada blok `if/else` belum seimbang, sehingga `header` dan `exit` berada di dalam `else`. Diperbaiki dengan menutup `else` sebelum redirect.
+- `mysqli_stmt_close($stmt)` sempat berada di luar `if ($stmt)`. Dipindahkan ke dalam `if ($stmt)`.
+- Validasi minat sempat tertulis dua kali dan komentar sisa dibersihkan.
