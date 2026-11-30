@@ -172,7 +172,7 @@ if (count($errors) > 0) {
 			unset($_SESSION["status_validasi"]);
 			}
 
-
+		mysqli_stmt_close($stmt);	
 		} else {
 			$_SESSION["form_errors"] = [
 				"Kueri penyimpanan data gagal disiapkan."
@@ -180,12 +180,23 @@ if (count($errors) > 0) {
 			$_SESSION["old_input"] = $oldInput;
 			unset($_SESSION["status_validasi"]);
 		}
-		mysqli_stmt_close($stmt);	
+		}	
 
 	// PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML.
 	header("Location: index.php#contact");
 	exit;
 }
+
+		// P12: Mengambil pesan sementara dari session setelah redirect.
+		$errors = $_SESSION["form_errors"] ?? [];
+		$statusValidasi = $_SESSION["status_validasi"] ?? "";
+		$oldInput = $_SESSION["old_input"] ?? [];
+
+		// Menghapus data sementara agar hanya ditampilkan satu kali.
+		unset($_SESSION["form_errors"]);
+		unset($_SESSION["status_validasi"]);
+		unset($_SESSION["old_input"]);
+
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
