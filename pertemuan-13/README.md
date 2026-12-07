@@ -207,3 +207,31 @@ diterapkan pada G.4.]
 **Status pemeriksaan:** [Sesuai]
 **Catatan kendala:**
 ["Tidak ada".]
+
+## G.4 Pengujian Prefill Radio, Checkbox, dan Select
+**Data pilihan pada record yang diuji:**
+- ID record: [1]
+- Jenis pesan: [saran]
+- Minat: [HTML CSS]
+- Program studi: [Teknik Informatika]
+**Hasil pemeriksaan formulir edit:**
+| Elemen | Data pada record | Hasil tampilan |
+| -------------------- | ----------------------- | --------------------- |
+| Radio jenis pesan | [Nilai record] | [ Sesuai] |
+| Checkbox HTML | [Dipilih] | [Sesuai] |
+| Checkbox CSS | [Dipilih] | [Sesuai] |
+| Select program studi | [Nilai record] | [Sesuai] |
+**Pemeriksaan formulir tambah:**
+- Radio jenis pesan: [Sesuai]
+- Checkbox minat: [Sesuai]
+- Select program studi: [Sesuai]
+**Catatan hasil pengujian:**
+[Pada formulir edit (`index.php?id=1#contact`), radio jenis pesan, checkbox minat,
+dan select program studi menampilkan pilihan sesuai data record yang dipilih.
+Pengujian pada record lain dengan pilihan berbeda juga menampilkan pilihan yang
+sesuai. Pada formulir tambah (`index.php#contact` tanpa parameter `id`), seluruh
+pilihan tampil kosong, dan mekanisme old input tetap mengembalikan pilihan
+sebelumnya setelah validasi gagal..]
+**Status pengujian:** [Berhasil/Belum berhasil]
+**Catatan kendala:**
+["Tidak ada".]
