@@ -235,3 +235,27 @@ sebelumnya setelah validasi gagal..]
 **Status pengujian:** [Berhasil/Belum berhasil]
 **Catatan kendala:**
 ["Tidak ada".]
+
+## G.5 Pengujian Mode Formulir Tambah dan Edit
+### 1. Mode Tambah
+- Tombol Kirim: [Ditampilkan]
+- Tombol Batal: [Ditampilkan]
+- Validasi JavaScript: [Berfungsi]
+### 2. Mode Edit
+- Data awal formulir: [Sesuai]
+- Tombol Kirim: [ tidak ditampilkan]
+- Tombol Batal: [Tidak ditampilkan]
+- Keterangan penyimpanan perubahan P14: [Ditampilkan]
+- Pengiriman formulir edit: [Dicegah]
+**Catatan hasil pengujian:**
+[Pada mode tambah (`index.php#contact`), tombol Kirim dan Batal tampil dan
+validasi JavaScript tetap berjalan seperti P12. Pada mode edit
+(`index.php?id=1#contact`), formulir menampilkan data record, tombol Kirim dan
+Batal tidak ditampilkan, keterangan penyimpanan perubahan pada P14 tampil, dan
+pengiriman formulir dicegah melalui `onsubmit="return false;"`.]
+**Batas implementasi P13:*
+Formulir edit belum memiliki mekanisme penyimpanan perubahan. Operasi UPDATE akan dikembangkan
+pada P14.
+**Status pengujian:** [Berhasil]
+**Catatan kendala:**
+["Tidak ada".]
