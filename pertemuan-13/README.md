@@ -72,3 +72,26 @@ yang dipilih dan tampilan diarahkan ke bagian formulir Kontak.]
 **Status pengujian:** [Berhasil]
 **Catatan kendala:**
 ["Tidak ada".]
+
+## E.4 Pengujian Penerimaan dan Validasi Primary Key melalui GET
+**Hasil pengujian:**
+| Parameter ID | Kondisi yang Diuji | Hasil Aktual |
+| ------------ | ------------------------ | ------------------------ |
+| `9` | Bilangan bulat positif | [Lolos validasi] |
+| `abc` | Bukan bilangan bulat | [Ditolak] |
+| `0` | Di bawah batas minimal 1 | [Ditolak] |
+**Contoh URL yang diuji:**
+- ID valid: `index.php?id=1#contact`
+- ID tidak valid: `index.php?id=abc#contact`
+- ID tidak valid: `index.php?id=0#contact`
+**Catatan hasil pengujian:**
+[**Catatan hasil pengujian:**
+Parameter `id` dari tautan Edit berhasil diterima melalui `$_GET`. ID valid
+(contoh `id=1`) lolos validasi dan tidak menghasilkan pesan kesalahan validasi.
+Nilai `abc` ditolak karena bukan bilangan bulat, dan nilai `0` ditolak karena
+berada di bawah batas minimal 1. Kedua nilai tersebut menghasilkan pesan
+`ID data tidak valid.` pada halaman]
+**Status pengujian:** [Berhasil]
+**Catatan kendala:**
+["Tidak ada".]
+
