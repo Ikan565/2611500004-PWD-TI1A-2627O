@@ -181,3 +181,29 @@ Pada mode edit, data minat dari `$dataEdit["minat"]` dipecah menggunakan
 **Status pemeriksaan:** [Sesuai]
 **Catatan kendala:**
 ["Tidak ada".]
+
+## G.3 Penerapan Nilai Awal pada Input dan Textarea
+**Elemen formulir yang diperbarui:**
+| Elemen | Sumber nilai | Pengamanan keluaran |
+| -------- | ------------------------ | ------------------- |
+| Nama | `$nilaiForm["nama"]` | `bersihkan()` |
+| Email | `$nilaiForm["email"]` | `bersihkan()` |
+| Semester | `$nilaiForm["semester"]` | `bersihkan()` |
+| Tanggal | `$ nilaiForm["tanggal"]` | `bersihkan()` |
+| Pesan | `$nilaiForm["pesan"]` | `bersihkan()` |
+**Hasil pemeriksaan kode:**
+- Input nama: [Sesuai]
+- Input email: [Sesuai]
+- Input semester: [Sesuai]
+- Input tanggal: [Sesuai]
+- Textarea pesan: [Sesuai]
+**Catatan hasil pemeriksaan:**
+[Kelima elemen (empat input dan satu textarea) menggunakan `$nilaiForm` sebagai
+sumber nilai dan tetap memakai `bersihkan()` sebelum ditampilkan ke HTML.
+Pada `index.php?id=1#contact`, kolom nama, email, semester, tanggal, dan pesan
+terisi sesuai record ID 1. Pada `index.php#contact` tanpa parameter `id`, kolom
+tampil kosong. Pilihan radio, checkbox, dan select belum terisi karena
+diterapkan pada G.4.]
+**Status pemeriksaan:** [Sesuai]
+**Catatan kendala:**
+["Tidak ada".]
