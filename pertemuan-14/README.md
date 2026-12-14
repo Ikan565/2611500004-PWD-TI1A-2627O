@@ -207,3 +207,22 @@ peladen menerima permintaan POST, dan berada sebelum kode pengambilan data formu
 (`$nama`, `$email`, `$semesterForm`, dan seterusnya). Tidak ada pemeriksaan POST baru yang
 ditambahkan.
 **Status:** Selesai
+
+## E.2 Pemeriksaan Aksi Formulir
+- Berkas: `index.php`
+- Variabel aksi: `$aksiForm`
+- Nilai yang diizinkan: `tambah` dan `update`
+- Pemeriksaan menggunakan: `in_array()`
+- Penanganan aksi tidak valid: Session, redirect, dan `exit`.
+**Hasil pemeriksaan aktual:**
+Kode pemeriksaan aksi ditempatkan di dalam blok `if ($_SERVER["REQUEST_METHOD"] === "POST")`,
+tepat setelah kurung kurawal pembuka dan sebelum kode pengambilan data formulir. Variabel
+`$aksiForm` mengambil nilai dari `$_POST["aksi"]` jika berupa teks, dan `$idUpdate` disiapkan
+bernilai `null`. Nilai yang diizinkan (`tambah` dan `update`) sesuai dengan nilai hidden input
+yang ditambahkan pada bagian D. Jika aksi tidak valid, pesan kesalahan dan `blokir_form`
+disimpan ke session, peramban diarahkan ke `index.php#contact`, dan pemrosesan dihentikan
+dengan `exit`.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada.
+
