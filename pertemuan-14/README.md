@@ -243,3 +243,21 @@ valid, pesan kesalahan dan `blokir_form` disimpan ke session, `old_input` dikoso
 peramban diarahkan ke `index.php#contact`, dan pemrosesan dihentikan dengan `exit`.
 **Status:** Selesai
 
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
+**Hasil pemeriksaan kode:**
+- Aksi formulir tidak valid: Ditangani
+- Primary key tidak valid: Ditangani
+- Pesan kesalahan disimpan melalui session: Ya
+- Redirect dilakukan: Ya
+- Pemrosesan dihentikan menggunakan `exit`: Ya
+- Urutan pemeriksaan: Sesuai
+**Catatan hasil pemeriksaan:**
+Urutan kode di dalam blok POST sudah sesuai: pengambilan `$aksiForm` dan `$idUpdate`,
+pemeriksaan aksi dengan `in_array()`, validasi primary key (hanya untuk aksi `update`), lalu
+dilanjutkan ke pengambilan data formulir. Pada kedua kondisi tidak valid, pesan kesalahan
+disimpan ke `$_SESSION["form_errors"]`, `blokir_form` diaktifkan, peramban diarahkan ke
+`index.php#contact`, dan pemrosesan dihentikan dengan `exit` sehingga tidak berlanjut ke
+pengambilan data formulir.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada.
