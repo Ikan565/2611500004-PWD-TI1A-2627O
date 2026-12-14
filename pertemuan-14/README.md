@@ -325,3 +325,20 @@ menggunakan `$minatValid`. Tidak dibuat larik baru dengan nama berbeda.
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada.
+
+## F.5 Penanganan Kesalahan Validasi
+- Pemeriksaan kesalahan: `count($errors) > 0`
+- Session pesan kesalahan: `$_SESSION["form_errors"]`
+- Session nilai masukan: `$_SESSION["old_input"]`
+- Penghapusan pesan keberhasilan sebelumnya: `unset($_SESSION["status_validasi"])`
+- Proses penyimpanan hanya dilanjutkan jika tidak terdapat kesalahan.
+**Hasil pemeriksaan aktual:**
+Percabangan penanganan hasil validasi disusun sebagai `if (count($errors) > 0) ... elseif
+($aksiForm === "update") ... else`. Jika terdapat kesalahan, pesan kesalahan dan nilai
+masukan disimpan ke session dan pesan keberhasilan sebelumnya dihapus. Cabang `elseif` untuk
+aksi `update` disiapkan sebagai tempat proses UPDATE yang dikembangkan pada bagian G, sedangkan
+kode INSERT untuk CREATE tetap dipertahankan pada cabang `else`. Proses UPDATE maupun CREATE
+hanya dijalankan ketika `$errors` kosong.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada.
