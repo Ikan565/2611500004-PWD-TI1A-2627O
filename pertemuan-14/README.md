@@ -279,3 +279,20 @@ dan `CSS` menggunakan `in_array()`, kemudian duplikasinya dihapus dengan
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada.
+
+## F.2 Normalisasi Data Masukan
+- Normalisasi teks: `trim()`
+- Pembatasan checkbox: `in_array()` dengan nilai `HTML` dan `CSS`
+- Penghapusan duplikasi: `array_unique()`
+- Penyusunan ulang indeks: `array_values()`
+**Hasil pemeriksaan aktual:**
+Normalisasi data teks dilakukan dengan `trim()` saat pengambilan data dari `$_POST`. Pilihan
+checkbox `minat` disaring dengan `in_array()` agar hanya `HTML` dan `CSS` yang diterima,
+kemudian duplikasinya dihapus dengan `array_unique()` dan indeks larik disusun ulang dengan
+`array_values()`. Baris `$minatValid = array_values(array_unique($minatValid));` berada
+setelah `foreach` yang mengisi `$minatValid` dan masih di dalam blok POST. Tidak ada blok
+normalisasi baru yang ditambahkan.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada.
+
