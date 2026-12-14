@@ -312,3 +312,16 @@ pesan, minat, program studi, dan pesan.
 **Catatan kendala:**
 Tidak ada. Rangkaian validasi baseline telah diganti sehingga tidak ada pemeriksaan yang
 dijalankan dua kali.
+
+## F.4 Penyusunan Nilai Masukan
+- Nama larik: `$oldInput`
+- Jumlah elemen: 8
+- Data yang disimpan: nama, email, semester, tanggal, jenis pesan, minat, program studi, dan pesan.
+**Hasil pemeriksaan aktual:**
+Larik `$oldInput` disusun setelah seluruh kode validasi dan memuat 8 elemen: `nama`, `email`,
+`semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`. Nama setiap kunci sesuai
+dengan nama elemen formulir. Nilai semester menggunakan `$semesterForm` dan nilai checkbox
+menggunakan `$minatValid`. Tidak dibuat larik baru dengan nama berbeda.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada.
