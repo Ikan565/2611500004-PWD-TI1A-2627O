@@ -85,3 +85,37 @@ P14.
 **Status pemeriksaan:** [Berhasil]
 **Catatan kendala:**
 [Tidak Ada]
+
+## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data
+Materi yang telah dipelajari:
+1. Alur UPDATE tahap kedua.
+2. Pengiriman data formulir edit menggunakan POST.
+3. Pemeriksaan metode permintaan dan aksi formulir.
+4. Validasi primary key sebelum UPDATE.
+5. Normalisasi dan validasi data masukan.
+6. Penyimpanan perubahan menggunakan MySQLi Prepared Statement.
+7. Pola Post - Redirect - Get (PRG) dan flash message.
+8. Pemertahanan nilai masukan menggunakan session.
+9. Verifikasi perubahan melalui operasi READ.
+**Hasil pemahaman:**
+[Pada P13, formulir edit hanya menampilkan data lama (prefill) dari record yang dipilih
+melalui GET. Pada P14, alur dilanjutkan: formulir mengirim perubahan melalui POST bersama
+`aksi=update` dan primary key `id`. Peladen memeriksa metode permintaan dan aksi formulir
+(`tambah` atau `update`), lalu memvalidasi `id` dengan `FILTER_VALIDATE_INT` (minimal 1).
+
+Data masukan dinormalisasi dengan `trim()` dan divalidasi di sisi peladen (nama, email,
+semester, tanggal, jenis pesan, minat, program studi, pesan). Jika ada kesalahan, pesan
+kesalahan dan nilai masukan disimpan ke session dan UPDATE tidak dijalankan. Jika valid,
+aplikasi memeriksa keberadaan record dengan SELECT terparameterisasi, lalu menjalankan UPDATE
+dengan `mysqli_prepare()`, `mysqli_stmt_bind_param()`, dan `mysqli_stmt_execute()` dengan
+kondisi `WHERE id = ?`. Prepared statement memisahkan struktur SQL dari nilai masukan.
+
+Setelah pemrosesan, aplikasi menerapkan PRG: redirect ke `index.php#contact` jika berhasil,
+atau ke `index.php?id=[id]#contact` jika UPDATE gagal agar konteks edit tetap tersedia.
+Pesan hasil disimpan sebagai flash message (`$_SESSION["status_validasi"]` dan
+`$_SESSION["form_errors"]`), sedangkan nilai masukan sebelumnya disimpan di
+`$_SESSION["old_input"]` dan dihapus setelah ditampilkan sekali..]
+**Status pembelajaran:** [Selesai]
+**Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur
+pengembangan P14.
+
