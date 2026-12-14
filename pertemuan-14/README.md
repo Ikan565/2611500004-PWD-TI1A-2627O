@@ -261,3 +261,21 @@ pengambilan data formulir.
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada.
+
+## F.1 Pengambilan Data Masukan Formulir
+- Berkas: `index.php`
+- Sumber data: `$_POST`
+- Data teks: nama, email, semester, tanggal, jenis pesan, program studi, dan pesan.
+- Data checkbox: `minat`
+- Pemeriksaan tipe data: `is_string()` dan `is_array()`
+- Pembatasan pilihan checkbox: `HTML` dan `CSS`
+- Penghapusan pilihan ganda: `array_unique()`
+**Hasil pemeriksaan aktual:**
+Seluruh elemen formulir diambil melalui `$_POST` di dalam blok POST, setelah pemeriksaan aksi
+dan primary key. Data teks diperiksa dengan `is_string()` lalu dibersihkan dengan `trim()`.
+Data checkbox `minat` diperiksa sebagai larik dengan `is_array()`, dibatasi pada nilai `HTML`
+dan `CSS` menggunakan `in_array()`, kemudian duplikasinya dihapus dengan
+`array_values(array_unique($minatValid))` yang ditempatkan setelah `foreach`.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada.
