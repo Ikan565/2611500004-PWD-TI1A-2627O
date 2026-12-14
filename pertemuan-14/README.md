@@ -142,3 +142,19 @@ sesuai record yang dipilih dan belum dapat mengirim perubahan. Pada mode tambah
 (`index.php#contact`), tombol Kirim dan Batal masih tersedia.
 
 **Status pemeriksaan:** Selesai
+
+## D.2 Mengaktifkan Pengiriman Formulir Edit
+- Berkas: `index.php`
+- Lokasi perubahan: Elemen pembuka `#contactForm`
+- Metode pengiriman: `POST`
+- Atribut `onsubmit="return false;"`: [Sudah dihapus]
+**Hasil pemeriksaan aktual:**
+[Atribut `onsubmit="return false;"` pada elemen pembuka `#contactForm` telah dihapus. Elemen
+formulir kini mempertahankan pemisahan kelas `form-edit` dan `form-tambah`, atribut
+`data-validation="contact"` hanya pada formulir tambah, serta `action="index.php"`,
+`method="post"`, dan `novalidate`. Dengan demikian formulir edit dapat dikirim ke peladen
+menggunakan POST..]
+**Status:** [Selesai]
+**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan
+pada tahap berikutnya.
+
