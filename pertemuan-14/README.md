@@ -172,3 +172,25 @@ pada tahap berikutnya.
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada.
+
+## D.4 Pemisahan Tombol Formulir Tambah dan Edit
+**Hasil pemeriksaan formulir tambah:**
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+**Hasil pemeriksaan formulir edit:**
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+- Tujuan tautan Batal: Sesuai
+**Hasil pemeriksaan record tidak ditemukan:**
+- Tombol pengiriman formulir: Tidak ditampilkan
+**Catatan hasil pengujian:**
+Blok pesan "Formulir edit sedang dalam tahap penyajian data" telah diganti dengan percabangan
+berdasarkan `$modeEdit` dan `$recordDitemukan`. Pada mode tambah, tombol Kirim dan Batal tetap
+tampil. Pada mode edit dengan record ditemukan, tampil tombol Simpan Perubahan dan tautan Batal
+yang mengarah ke `index.php#contact`. Pada mode edit dengan record tidak ditemukan, tidak ada
+tombol pengiriman. Pengujian penyimpanan UPDATE belum dilakukan karena pemrosesan POST di sisi
+peladen dikembangkan pada bagian berikutnya.
+
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada.

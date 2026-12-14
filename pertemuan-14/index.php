@@ -425,7 +425,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
 			<form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
 			<?= !$modeEdit ? 'data-validation="contact"' : '' ?>
-			action="index.php" method="post" novalidate
+			action="index.php" method="post" novalidate>
 			<?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
 				<div class="form-group">
 					<label for="nama">Nama Lengkap</label><br />
@@ -485,16 +485,21 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 					<textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda"
 					required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
 				</div>
+						<?php if ($modeEdit && $recordDitemukan): ?>
+				<input type="hidden" name="aksi" value="update" />
+				<input type="hidden" name="id" value="<?= bersihkan($dataEdit["id"]); ?>" />
+			<?php elseif (!$modeEdit): ?>
+				<input type="hidden" name="aksi" value="tambah" />
+			<?php endif; ?>
 
-								<?php if ($modeEdit): ?>
-					<p>
-						Formulir edit sedang dalam tahap penyajian data.
-						Penyimpanan perubahan akan diterapkan pada P14.
-					</p>
-				<?php else: ?>
-					<button type="submit">Kirim</button>
-					<button type="reset">Batal</button>
+					<?php if ($modeEdit && $recordDitemukan): ?>
+				<button type="submit">Simpan Perubahan</button>
+				<a href="index.php#contact">Batal</a>
+				<?php elseif (!$modeEdit): ?>
+				<button type="submit">Kirim</button>
+				<button type="reset">Batal</button>
 				<?php endif; ?>
+				
 				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 			</form>
 
