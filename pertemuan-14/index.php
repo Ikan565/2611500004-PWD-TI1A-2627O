@@ -130,8 +130,7 @@ if (isset($_GET["id"])) {
 			if (strlen($nama) < 3 || strlen($nama) > 50) $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
 			if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Alamat email tidak valid.";
 			$semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT);
-			if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) $errors[] = "Semester harus
-			berupa angka 1 sampai 14.";
+			if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) $errors[] = "Semester harus berupa angka 1 sampai 14.";
 			$tanggalValid = false;
 			if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
 			$bagianTanggal = explode("-", $tanggal);
@@ -161,9 +160,32 @@ if (count($errors) > 0) {
  unset($_SESSION["status_validasi"]);
 } elseif ($aksiForm === "update") {
  // Proses UPDATE dikembangkan pada bagian G.
+     // Memastikan primary key valid benar-benar menunjuk record yang ada.
+    $sqlCek = "SELECT id FROM tbl_kontak_2611500004 WHERE id = ?";
+    $stmtCek = mysqli_prepare($koneksi, $sqlCek);
+    $recordAda = false;
+
+    if ($stmtCek) {
+        mysqli_stmt_bind_param($stmtCek, "i", $idUpdate);
+        if (mysqli_stmt_execute($stmtCek)) {
+            $hasilCek = mysqli_stmt_get_result($stmtCek);
+            $recordAda = $hasilCek && mysqli_num_rows($hasilCek) === 1;
+            if ($hasilCek) mysqli_free_result($hasilCek);
+        }
+        mysqli_stmt_close($stmtCek);
+    }
+	    if (!$recordAda) {
+        $_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
+        $_SESSION["old_input"] = $oldInput;
 } else {
  // Proses CREATE tetap dipertahankan
+  $minat = implode(", ", $minatValid);
+ $sqlUpdate = "UPDATE tbl_kontak_2611500004 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan =
+?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
 }
+
+} else {
+    // Menyiapkan kueri update
 	// Menggabungkan pilihan minat menjadi satu teks.
 	$minat = implode(", ", $minatValid);
 

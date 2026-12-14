@@ -364,3 +364,19 @@ dibebaskan dan statement ditutup.
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada.
+
+## G.2 Penyusunan Kueri UPDATE
+- Nama tabel: `tbl_kontak_2611500004`
+- Variabel kueri: `$sqlUpdate`
+- Jumlah atribut yang diperbarui: 8
+- Kondisi record: `WHERE id = ?`
+- Penggabungan pilihan minat: `implode(", ", $minatValid)`
+- Tipe parameter: belum diikat (dilakukan pada G.4)
+**Hasil pemeriksaan aktual:**
+Di dalam cabang `elseif ($aksiForm === "update")`, setelah pemeriksaan `$recordAda`, ditambahkan
+percabangan: jika record tidak ditemukan, pesan kesalahan dan `$oldInput` disimpan ke session;
+jika ditemukan, pilihan minat digabung dengan `implode(", ", $minatValid)` ke `$minat` dan
+kueri `UPDATE` disusun pada `$sqlUpdate`. Kueri menggunakan satu tabel, memperbarui delapan
+kolom (`nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`), dan
+memakai `WHERE id = ?`. Kueri belum disiapkan maupun dijalankan pada tahap ini.
+**Status:** Selesai
