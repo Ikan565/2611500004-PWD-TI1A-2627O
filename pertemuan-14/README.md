@@ -226,3 +226,20 @@ dengan `exit`.
 **Catatan kendala:**
 Tidak ada.
 
+## E.3 Validasi Primary Key
+- Berkas: `index.php`
+- Variabel masukan: `$idInput`
+- Variabel hasil validasi: `$idUpdate`
+- Sumber nilai: `$_POST["id"]`
+- Fungsi validasi: `FILTER_VALIDATE_INT`
+- Batas minimum: `1`
+- Penanganan primary key tidak valid: Session, redirect, dan `exit`.
+**Hasil pemeriksaan aktual:**
+Kode validasi primary key berada di dalam blok POST, setelah pemeriksaan aksi formulir dan
+sebelum pengambilan data formulir. Validasi hanya dijalankan ketika `$aksiForm` bernilai
+`update`, bukan untuk aksi `tambah`. Nilai `id` diambil dari `$_POST["id"]`, dibersihkan
+dengan `trim()`, lalu diperiksa dengan `FILTER_VALIDATE_INT` dan `min_range` 1. Jika tidak
+valid, pesan kesalahan dan `blokir_form` disimpan ke session, `old_input` dikosongkan,
+peramban diarahkan ke `index.php#contact`, dan pemrosesan dihentikan dengan `exit`.
+**Status:** Selesai
+
