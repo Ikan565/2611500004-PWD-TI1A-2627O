@@ -342,3 +342,25 @@ hanya dijalankan ketika `$errors` kosong.
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada.
+
+## G.1 Pemeriksaan Keberadaan Record
+
+- Berkas: `index.php`
+- Variabel kueri: `$sqlCek`
+- Tabel: `tbl_kontak_2611500004`
+- Kondisi pencarian: `WHERE id = ?`
+- Variabel statement: `$stmtCek`
+- Variabel hasil pemeriksaan: `$recordAda`
+- Parameter: `$idUpdate`
+- Tipe parameter: `i`
+
+**Hasil pemeriksaan aktual:**
+Pemeriksaan keberadaan record ditambahkan di dalam cabang `elseif ($aksiForm === "update")`,
+menggantikan komentar placeholder. Kueri `SELECT id FROM tbl_kontak_2611500004 WHERE id = ?`
+disiapkan dengan `mysqli_prepare()`, parameter `$idUpdate` diikat dengan tipe `i`, lalu
+dijalankan. Hasilnya diambil dengan `mysqli_stmt_get_result()` dan `$recordAda` bernilai
+`true` hanya jika `mysqli_num_rows()` menghasilkan tepat satu baris. Setelah itu hasil
+dibebaskan dan statement ditutup.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada.
