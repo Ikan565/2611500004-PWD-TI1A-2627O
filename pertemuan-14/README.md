@@ -194,3 +194,16 @@ peladen dikembangkan pada bagian berikutnya.
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada.
+
+## E.1 Pemeriksaan Metode Permintaan
+- Berkas: `index.php`
+- Pemeriksaan: `$_SERVER["REQUEST_METHOD"] === "POST"`
+- Kondisi pemeriksaan: Tetap tersedia
+- Posisi pemeriksaan: Sebelum pemrosesan data formulir.
+**Hasil pemeriksaan aktual:**
+Pemeriksaan `$_SERVER["REQUEST_METHOD"] === "POST"` dari baseline masih tersedia dan berada
+tepat setelah inisialisasi `$errors = [];`. Blok pemrosesan formulir hanya dijalankan ketika
+peladen menerima permintaan POST, dan berada sebelum kode pengambilan data formulir
+(`$nama`, `$email`, `$semesterForm`, dan seterusnya). Tidak ada pemeriksaan POST baru yang
+ditambahkan.
+**Status:** Selesai
