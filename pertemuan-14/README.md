@@ -119,3 +119,26 @@ Pesan hasil disimpan sebagai flash message (`$_SESSION["status_validasi"]` dan
 **Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur
 pengembangan P14.
 
+## D.1 Pemeriksaan Struktur Formulir Edit
+
+- Berkas yang diperiksa: `index.php`
+- Elemen formulir: `#contactForm`
+- Metode formulir: `POST`
+- Tujuan pengiriman: `index.php`
+- Pencegahan pengiriman pada mode edit: Ditemukan
+- Data lama pada formulir edit: Ditampilkan
+- Tombol formulir tambah: Tersedia
+
+**Hasil pemeriksaan aktual:**
+
+Pada `index.php`, elemen `<form id="contactForm">` menggunakan `action="index.php"`,
+`method="post"`, dan atribut `novalidate`. Pada mode edit, formulir masih memakai
+`onsubmit="return false;"` sehingga pengiriman perubahan dicegah (belum dapat menyimpan).
+Formulir membedakan mode tambah dan edit melalui variabel `$modeEdit`, nilai formulir
+ditampilkan melalui `$nilaiForm`, dan pilihan checkbox melalui `$minatForm`.
+
+Ketika tautan Edit dipilih (contoh: `index.php?id=1#contact`), formulir menampilkan data lama
+sesuai record yang dipilih dan belum dapat mengirim perubahan. Pada mode tambah
+(`index.php#contact`), tombol Kirim dan Batal masih tersedia.
+
+**Status pemeriksaan:** Selesai
