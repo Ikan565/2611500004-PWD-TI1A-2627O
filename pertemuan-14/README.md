@@ -585,3 +585,27 @@ Tidak ada.
 Pemeriksaan dilakukan melalui Developer Tools pada elemen `#contactForm`. Pada mode tambah terdapat input tersembunyi `aksi` bernilai `tambah` tanpa input `id`. Pada mode edit dengan record yang ditemukan terdapat input `aksi` bernilai `update` dan input `id` yang sesuai dengan record yang dipilih. Pada mode edit dengan record yang tidak ditemukan, kedua input tersebut tidak ditampilkan.
 
 **Status:** Selesai
+
+## J.2 Memastikan Formulir Edit Berdasarkan Record
+
+**Hasil pemeriksaan record ditemukan:**
+
+- Data awal formulir: Ditampilkan
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+
+**Hasil pemeriksaan record tidak ditemukan:**
+
+- Pesan data tidak ditemukan: Ditampilkan
+- Tombol pengiriman formulir: Tidak ditampilkan
+
+**Hasil pemeriksaan mode tambah:**
+
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+
+**Catatan hasil pengujian:**
+
+Pada record yang ditemukan, formulir menampilkan data awal, tombol Simpan Perubahan, dan tautan Batal yang mengarah ke `index.php#contact`. Pada ID positif yang tidak memiliki record, aplikasi menampilkan pesan "Data dengan ID tersebut tidak ditemukan." dan tidak menampilkan tombol pengiriman maupun input tersembunyi `aksi` dan `id`. Pada mode tambah, tombol Kirim dan Batal tetap ditampilkan.
+
+**Status:** Selesai
