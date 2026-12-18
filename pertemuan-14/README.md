@@ -471,3 +471,15 @@ memakai `WHERE id = ?`. Kueri belum disiapkan maupun dijalankan pada tahap ini.
 [Tidak ada galat yang ditemukan, Tujuan redirect ketika gagal: `index.php?id={id}#contact`, Tujuan redirect ketika berhasil: `index.php#contact`]
 
 **Status:** [Selesai]
+
+## H.4 Penampilan Flash Message
+- Variabel pesan kesalahan: `$errors`
+- Variabel pesan keberhasilan: `$statusValidasi`
+- Tampilan pesan kesalahan: `form - feedback - error`
+- Tampilan pesan keberhasilan: `form - feedback - success`
+- Fungsi penanganan keluaran: `bersihkan()`
+**Hasil pemeriksaan aktual:**
+- Pesan kesalahan: [Tersedia]
+- Pesan keberhasilan: [Tersedia]
+- Posisi pesan: [Sebelum formulir]
+**Status:** [Selesai]
