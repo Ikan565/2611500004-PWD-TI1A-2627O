@@ -483,3 +483,18 @@ memakai `WHERE id = ?`. Kueri belum disiapkan maupun dijalankan pada tahap ini.
 - Pesan keberhasilan: [Tersedia]
 - Posisi pesan: [Sebelum formulir]
 **Status:** [Selesai]
+
+## I.1 Penyimpanan Nilai Masukan ke Session
+
+**Hasil pemeriksaan kode:**
+- Validasi gagal: Tersedia
+- Record tidak ditemukan: Tersedia
+- Kueri UPDATE gagal disiapkan: Tersedia
+- Eksekusi UPDATE gagal: Tersedia
+**Catatan hasil pemeriksaan:**
+Pada `index.php`, `$_SESSION["old_input"] = $oldInput;` ditemukan pada keempat kondisi kegagalan di cabang pemrosesan POST: validasi gagal (`count($errors) > 0`), record tidak ditemukan (`!$recordAda`), kegagalan `mysqli_prepare()` untuk UPDATE, dan kegagalan `mysqli_stmt_execute()` untuk UPDATE. Penyimpanan tidak ditambahkan di luar kondisi kegagalan. Pada kondisi aksi tidak valid dan ID tidak valid, proses langsung dihentikan dengan `exit` sehingga `$oldInput` tidak disimpan (untuk ID tidak valid, `old_input` dikosongkan).
+
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:**
+Tidak ada.
+

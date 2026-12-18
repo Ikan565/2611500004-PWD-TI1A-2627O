@@ -102,14 +102,6 @@ if (isset($_GET["id"])) {
 			$_SESSION["blokir_form"] = true;
 			header("Location: index.php#contact");
 			exit;
-				// P14: PRG; pertahankan konteks edit jika proses UPDATE gagal.
-				$updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);
-				$tujuan = $updateGagal
-				? "index.php?id=" . $idUpdate . "#contact"
-				: "index.php#contact";
-				header("Location: " . $tujuan);
-				exit;
-				}
 			}
 			}
 
@@ -273,20 +265,28 @@ $_SESSION["old_input"] = $oldInput;
 		}
 		}	
 
-	// PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML.
-	header("Location: index.php#contact");
-	exit;
-}
+			// P14: PRG; pertahankan konteks edit jika proses UPDATE gagal.
+				$updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);
+				$tujuan = $updateGagal
+				? "index.php?id=" . $idUpdate . "#contact"
+				: "index.php#contact";
+				header("Location: " . $tujuan);
+				exit;
+				}
 
 		// P12: Mengambil pesan sementara dari session setelah redirect.
-		$errors = $_SESSION["form_errors"] ?? [];
-		$statusValidasi = $_SESSION["status_validasi"] ?? "";
-		$oldInput = $_SESSION["old_input"] ?? [];
+$errors = $_SESSION["form_errors"] ?? [];
+$statusValidasi = $_SESSION["status_validasi"] ?? "";
+$oldInput = $_SESSION["old_input"] ?? [];
+// P14
+$blokirForm = $_SESSION["blokir_form"] ?? false;
 
-		// Menghapus data sementara agar hanya ditampilkan satu kali.
-		unset($_SESSION["form_errors"]);
-		unset($_SESSION["status_validasi"]);
-		unset($_SESSION["old_input"]);
+// Menghapus data sementara agar hanya ditampilkan satu kali.
+unset($_SESSION["form_errors"]);
+unset($_SESSION["status_validasi"]);
+unset($_SESSION["old_input"]);
+// P14
+unset($_SESSION["blokir_form"]);
 
 		// P13: Menentukan mode formulir dan status record.
 			$modeEdit = isset($_GET["id"]);
@@ -466,6 +466,18 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 				Kunjungi
 				<a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub saya</a>.
 			</p>
+
+							<?php if (count($errors) > 0): ?>
+				<ul class="form-feedback-error">
+					<?php foreach ($errors as $error): ?>
+					<li><?= bersihkan($error); ?></li>
+					<?php endforeach; ?>
+				</ul>
+				<?php elseif ($statusValidasi !== ""): ?>
+				<p class="form-feedback-success">
+					<?= bersihkan($statusValidasi); ?>
+				</p>
+				<?php endif; ?>
 
 			<form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
 			<?= !$modeEdit ? 'data-validation="contact"' : '' ?>
