@@ -609,3 +609,13 @@ Pemeriksaan dilakukan melalui Developer Tools pada elemen `#contactForm`. Pada m
 Pada record yang ditemukan, formulir menampilkan data awal, tombol Simpan Perubahan, dan tautan Batal yang mengarah ke `index.php#contact`. Pada ID positif yang tidak memiliki record, aplikasi menampilkan pesan "Data dengan ID tersebut tidak ditemukan." dan tidak menampilkan tombol pengiriman maupun input tersembunyi `aksi` dan `id`. Pada mode tambah, tombol Kirim dan Batal tetap ditampilkan.
 
 **Status:** Selesai
+- Kondisi penampilan: `if (!$blokirForm)`
+- Pengujian kondisi normal: Formulir ditampilkan
+- Pengujian sementara `$blokirForm = true`: [Formulir disembunyikan/Tidak]
+- Setelah perintah sementara dihapus: [Formulir ditampilkan/Tidak]
+- Perintah pengujian sementara: Sudah dihapus
+
+**Catatan hasil pengujian:**
+
+Kondisi `<?php if (!$blokirForm): ?>` ditambahkan tepat sebelum elemen `<form id="contactForm">` dan `<?php endif; ?>` tepat setelah `</form>`. Pada kondisi normal formulir tambah ditampilkan. Ketika perintah sementara `$blokirForm = true;` ditambahkan setelah pengambilan nilai session, formulir tidak ditampilkan sedangkan daftar data kontak tetap tampil. Setelah perintah sementara dihapus, formulir ditampilkan kembali.
+**Status:** Selesai
