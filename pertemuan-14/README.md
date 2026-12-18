@@ -619,3 +619,24 @@ Pada record yang ditemukan, formulir menampilkan data awal, tombol Simpan Peruba
 
 Kondisi `<?php if (!$blokirForm): ?>` ditambahkan tepat sebelum elemen `<form id="contactForm">` dan `<?php endif; ?>` tepat setelah `</form>`. Pada kondisi normal formulir tambah ditampilkan. Ketika perintah sementara `$blokirForm = true;` ditambahkan setelah pengambilan nilai session, formulir tidak ditampilkan sedangkan daftar data kontak tetap tampil. Setelah perintah sementara dihapus, formulir ditampilkan kembali.
 **Status:** Selesai
+
+## J.4 Memverifikasi Hasil UPDATE melalui READ
+
+**Data record yang diuji:**
+
+- ID record: [1]
+- Nama sebelum UPDATE: [Joevrell cleonaldo liong]
+- Nama setelah UPDATE: [Liong]
+
+**Hasil pengujian:**
+
+- Proses UPDATE: Berhasil
+- Pesan keberhasilan: Ditampilkan
+- Data terbaru pada READ: Ditampilkan
+- Kesesuaian data hasil READ: Sesuai
+
+**Catatan hasil pengujian:**
+Daftar data kontak menampilkan nilai terbaru pada record tersebut, record lain tidak berubah, dan data tetap ada setelah halaman dimuat ulang.Record dengan ID [isi ID] dibuka melalui tautan Edit, lalu atribut [sebutkan atribut yang diubah, misalnya nama dan pesan] diubah dan dikirim melalui tombol Simpan Perubahan. Setelah redirect, aplikasi menampilkan pesan "Perubahan data berhasil disimpan.". contoh pesan : mantap jadi gk mantap, berhasil
+**Status:** Berhasil
+**Catatan kendala:**
+Tidak ada.
