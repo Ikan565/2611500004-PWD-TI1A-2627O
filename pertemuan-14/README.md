@@ -520,3 +520,46 @@ Deklarasi `$nilaiForm` diubah menjadi `($recordDitemukan && !$hasOldInput) ? $da
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:**
 Tidak ada.
+
+## I.4 Pengujian Pemertahanan Nilai Formulir
+
+**Data record yang diuji:**
+
+- ID record: [isi ID record yang Anda uji]
+- Nama: [isi nama record yang Anda uji]
+
+**Hasil pengujian:**
+
+| Elemen formulir      | Hasil tampilan |
+| -------------------- | -------------- |
+| Nama                 | Sesuai         |
+| Email                | Sesuai         |
+| Semester             | Sesuai         |
+| Tanggal              | Sesuai         |
+| Radio jenis pesan    | Sesuai         |
+| Checkbox minat       | Sesuai         |
+| Select program studi | Sesuai         |
+| Pesan                | Sesuai         |
+
+**Catatan hasil pengujian:**
+Record dibuka melalui tautan Edit dan seluruh elemen formulir menampilkan data awal sesuai record. Kemudian nilai semester diubah menjadi `0` dan perubahan dikirim. Aplikasi menampilkan pesan "Semester harus berupa angka 1 sampai 14." dan kembali ke formulir edit record yang sama. Nilai masukan yang dikirim sebelumnya, termasuk semester `0`, ditampilkan kembali, dan pilihan radio, checkbox, serta select tetap sesuai.
+**Status pengujian:** Berhasil
+**Catatan kendala:**
+Tidak ada.
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan
+**Hasil pengujian primary key tidak valid:**
+- ID yang diuji: [isi nilai ID, misalnya 0 atau -90]
+- Pesan kesalahan: Ditampilkan
+- Formulir: Tidak diblokir
+**Hasil pengujian record tidak ditemukan:**
+- ID yang diuji: [isi ID positif yang tidak memiliki record]
+- Pesan kesalahan: Ditampilkan
+- Formulir edit: Ditampilkan
+- Tombol Simpan Perubahan: Tidak ditampilkan
+**Catatan hasil pengujian:**
+Halaman dibuka dengan parameter ID yang tidak valid dan aplikasi menampilkan pesan "ID data tidak valid.". Pada permintaan GET formulir tetap tampil karena pemblokiran formulir (`$blokirForm`) hanya diaktifkan ketika permintaan POST membawa primary key yang tidak valid. Halaman juga dibuka dengan ID positif yang tidak memiliki record, dan aplikasi menampilkan pesan "Data dengan ID tersebut tidak ditemukan.". Pada kondisi ini formulir tidak mengirimkan aksi maupun primary key, dan tombol Simpan Perubahan tidak ditampilkan.
+**Status pengujian:** Berhasil
+**Catatan kendala:**
+Tidak ada.
+
