@@ -400,3 +400,30 @@ memakai `WHERE id = ?`. Kueri belum disiapkan maupun dijalankan pada tahap ini.
 [Jumlah parameter 9 dan sudah di masukkan di index.php]
 
 **Status:** [Selesai]
+
+## G.5 Eksekusi Kueri UPDATE
+- Fungsi eksekusi: `mysqli_stmt_execute()`
+- Statement: `$stmtUpdate`
+- Pesan keberhasilan: `$_SESSION["status_validasi"]`
+- Pesan kegagalan: `$_SESSION["form_errors"]`
+- Pemertahanan nilai masukan: `$_SESSION["old_input"]`
+- Penutupan statement: `mysqli_stmt_close()`
+**Hasil pemeriksaan aktual:**
+[Hasil pemeriksaan tidak ada galat yang di temukan semua sudah dimasukkan di index.php]
+
+**Status:** [Selesai]
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE
+**Hasil pemeriksaan kode:**
+- Record tidak ditemukan atau tidak dapat diperiksa: [Ditangani]
+- Kueri UPDATE gagal disiapkan: [Ditangani]
+- Eksekusi UPDATE gagal: [Ditangani]
+- Eksekusi UPDATE berhasil: [Ditangani]
+- Nilai masukan dipertahankan ketika gagal: [Ya]
+- Statement ditutup: [Ya]
+- Kode CREATE P13 tetap dipertahankan: [Ya]
+**Catatan hasil pemeriksaan:**
+[Tidak ada galat yang ditemukan, penanganan dan pesan kegagalan sudah di masukkan di index.php dan berhasil.]
+**Status:** [Selesai]
+**Catatan kendala:**
+["Tidak ada".]
