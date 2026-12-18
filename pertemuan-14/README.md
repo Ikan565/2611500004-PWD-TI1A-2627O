@@ -563,3 +563,25 @@ Halaman dibuka dengan parameter ID yang tidak valid dan aplikasi menampilkan pes
 **Catatan kendala:**
 Tidak ada.
 
+## J.1 Memastikan Pemisahan Aksi Formulir
+
+**Hasil pemeriksaan formulir tambah:**
+
+- Nilai `aksi`: tambah
+- Primary key: Tidak dikirimkan
+
+**Hasil pemeriksaan formulir edit:**
+
+- Nilai `aksi`: update
+- Primary key: [isi ID record yang diperiksa, misalnya 1]
+
+**Hasil pemeriksaan record tidak ditemukan:**
+
+- Aksi UPDATE: Tidak dikirimkan
+- Primary key UPDATE: Tidak dikirimkan
+
+**Catatan hasil pemeriksaan:**
+
+Pemeriksaan dilakukan melalui Developer Tools pada elemen `#contactForm`. Pada mode tambah terdapat input tersembunyi `aksi` bernilai `tambah` tanpa input `id`. Pada mode edit dengan record yang ditemukan terdapat input `aksi` bernilai `update` dan input `id` yang sesuai dengan record yang dipilih. Pada mode edit dengan record yang tidak ditemukan, kedua input tersebut tidak ditampilkan.
+
+**Status:** Selesai
