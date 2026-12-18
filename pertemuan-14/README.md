@@ -380,3 +380,12 @@ kueri `UPDATE` disusun pada `$sqlUpdate`. Kueri menggunakan satu tabel, memperba
 kolom (`nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`), dan
 memakai `WHERE id = ?`. Kueri belum disiapkan maupun dijalankan pada tahap ini.
 **Status:** Selesai
+
+## G.3 Persiapan Kueri UPDATE
+- Fungsi: `mysqli_prepare()`
+- Koneksi: `$koneksi`
+- Kueri: `$sqlUpdate`
+- Variabel statement: `$stmtUpdate`
+**Hasil pemeriksaan aktual:**
+[Sudah dimasukkan di index.php.]
+**Status:** [Belum selesai]
