@@ -509,3 +509,14 @@ Tidak ada.
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:**
 Tidak ada.
+
+## I.3 Penentuan Sumber Nilai Formulir
+**Hasil pemeriksaan kode:**
+- `$nilaiForm` menggunakan `$dataEdit` ketika record ditemukan dan tidak terdapat old input: Sesuai
+- `$nilaiForm` menggunakan `$oldInput` ketika old input tersedia: Sesuai
+- `$minatForm` menggunakan sumber nilai yang sesuai: Sesuai
+**Catatan hasil pemeriksaan:**
+Deklarasi `$nilaiForm` diubah menjadi `($recordDitemukan && !$hasOldInput) ? $dataEdit : $oldInput`, dan deklarasi `$minatForm` diubah dengan kondisi yang sama. Dengan perubahan ini formulir edit menampilkan data dari basis data ketika belum ada masukan sebelumnya, dan menampilkan masukan terakhir pengguna ketika proses validasi atau UPDATE gagal. Kedua deklarasi berada setelah pengambilan nilai session dan deklarasi `$hasOldInput`.
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:**
+Tidak ada.
