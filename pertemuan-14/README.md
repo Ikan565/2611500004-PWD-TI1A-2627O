@@ -388,4 +388,15 @@ memakai `WHERE id = ?`. Kueri belum disiapkan maupun dijalankan pada tahap ini.
 - Variabel statement: `$stmtUpdate`
 **Hasil pemeriksaan aktual:**
 [Sudah dimasukkan di index.php.]
-**Status:** [Belum selesai]
+**Status:** [Selesai]
+
+## G.4 Pengikatan Parameter UPDATE
+- Fungsi: `mysqli_stmt_bind_param()`
+- Statement: `$stmtUpdate`
+- String tipe: `ssisssssi`
+- Jumlah parameter: 9
+- Primary key: `$idUpdate`
+**Hasil pemeriksaan aktual:**
+[Jumlah parameter 9 dan sudah di masukkan di index.php]
+
+**Status:** [Selesai]
