@@ -498,3 +498,14 @@ Pada `index.php`, `$_SESSION["old_input"] = $oldInput;` ditemukan pada keempat k
 **Catatan kendala:**
 Tidak ada.
 
+## I.2 Pengambilan Nilai Masukan dari Session
+**Hasil pemeriksaan kode:**
+- Pengambilan `$oldInput`: Sesuai
+- Deklarasi `$hasOldInput`: Sesuai
+- Penghapusan `$_SESSION["old_input"]`: Sesuai
+- Urutan penempatan kode: Sesuai
+**Catatan hasil pemeriksaan:**
+`$hasOldInput = isset($_SESSION["old_input"]);` ditambahkan tepat setelah pengambilan `$oldInput` dan sebelum `unset($_SESSION["old_input"])`. Ketiganya berada sebelum penentuan `$nilaiForm` dan `$minatForm`.
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:**
+Tidak ada.
