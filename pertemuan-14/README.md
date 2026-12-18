@@ -427,3 +427,36 @@ memakai `WHERE id = ?`. Kueri belum disiapkan maupun dijalankan pada tahap ini.
 **Status:** [Selesai]
 **Catatan kendala:**
 ["Tidak ada".]
+
+## H.1 Memahami Pola PRG
+
+- Metode pengiriman formulir: POST
+- Metode setelah redirect: GET
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+- Penyimpanan pesan sementara: Session
+
+**Hasil pemeriksaan aktual:**
+
+- Formulir tambah dan edit memakai satu elemen `<form id="contactForm">` dengan `action="index.php"` dan `method="post"`.
+- Pemrosesan POST berada di bagian atas `index.php`, di dalam blok `if ($_SERVER["REQUEST_METHOD"] === "POST")`, sebelum `<!doctype html>`. Dengan begitu `header()` dapat dipanggil sebelum ada keluaran HTML.
+- Setiap cabang pemrosesan (validasi gagal, UPDATE, dan CREATE) berakhir pada `header("Location: index.php#contact");` yang langsung diikuti `exit;`, sehingga kode HTML tidak ikut dijalankan pada permintaan POST.
+- Pesan hasil pemrosesan disimpan di `$_SESSION["form_errors"]`, `$_SESSION["status_validasi"]`, dan `$_SESSION["old_input"]`. Setelah redirect, nilai tersebut diambil pada permintaan GET lalu dihapus dengan `unset()`.
+- Pada tahap ini tujuan redirect masih satu, yaitu `index.php#contact`. Pembedaan tujuan berdasarkan hasil UPDATE akan dikerjakan pada H.2.
+- Tidak ada perubahan kode pada H.1.
+
+**Status:** Selesai
+
+## H.2 Penentuan Tujuan Redirect
+- Variabel pemeriksaan: `$updateGagal`
+- Kondisi: Aksi `update` dan terdapat pesan kesalahan.
+- Tujuan ketika UPDATE gagal: `index.php?id={id}#contact`
+- Tujuan ketika UPDATE berhasil: `index.php#contact`
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+**Hasil pemeriksaan aktual:**
+[Tidak adda galat yang ditemukan, pesan update sudah dimasukkan di index,php.]
+
+**Status:** [Selesai]
+**Catatan kendala:**
+["Tidak ada".]

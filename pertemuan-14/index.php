@@ -102,6 +102,14 @@ if (isset($_GET["id"])) {
 			$_SESSION["blokir_form"] = true;
 			header("Location: index.php#contact");
 			exit;
+				// P14: PRG; pertahankan konteks edit jika proses UPDATE gagal.
+				$updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);
+				$tujuan = $updateGagal
+				? "index.php?id=" . $idUpdate . "#contact"
+				: "index.php#contact";
+				header("Location: " . $tujuan);
+				exit;
+				}
 			}
 			}
 
