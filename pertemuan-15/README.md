@@ -84,3 +84,12 @@ tidak ada galat yang ditemukan.
 [Tuliskan hasil pemeriksaan aktual basis data, struktur tabel, dan record yang tersedia.]
 **Status pemeriksaan:** [Berhasil]
 **Catatan kendala:** ["Tidak ada".]
+
+### Tahap C – Memahami Konsep dan Alur Operasi DELETE
+- Operasi: DELETE berdasarkan primary key (`id`).
+- Metode pengiriman: POST setelah konfirmasi pengguna.
+- Pemrosesan: Validasi primary key dan MySQLi Prepared Statement.
+- Penanganan hasil: PRG dan flash message berbasis session.
+- Tujuan penghapusan: Satu record pada tabel `tbl_kontak_2611500004
+- Perubahan kode: Belum dilakukan pada tahap ini.
+- Status: Alur operasi DELETE telah dipahami.
