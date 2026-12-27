@@ -41,3 +41,46 @@ CRUD.
 [Behasil dapat di edit dan dapat disimpan]
 **Status pemeriksaan:** [Berhasil]
 **Catatan kendala:** ["Tidak ada".]
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+**Lokasi direktori proyek:**
+`C: \ laragon \ www\ pwd\ [direktori - proyek] \ pertemuan - 15 \ `
+**Hasil pemeriksaan struktur direktori:**
+- `index.php`: [Tersedia]
+- `fungsi.php`: [Tersedia]
+- `koneksi.php`: [Tersedia]
+- `script.js`: [Tersedia]
+- `style.css`: [Tersedia]
+- `README.md`: [Tersedia]
+- `db - p14 - db_pwd_nim.sql`: [Tersedia]
+- Direktori `img/` dan berkas `foto - profil.jpg`: [Tersedia]
+**Hasil pemeriksaan layanan:**
+- Apache: [Berjalan]
+- MySQL: [Berjalan]
+**Alamat aplikasi P15:**
+`http://localhost/PWD/2627O/TI1A/2611500004-PWD-TI1A-2627O/pertemuan-15/
+**Hasil pengujian aplikasi:**
+- Halaman utama: [Dapat diakses]
+- Tampilan profil dan navigasi: [Sesuai]
+- Penyajian data kontak: [Data berhasil ditampilkan]
+**Catatan hasil pemeriksaan:**
+tidak ada galat yang ditemukan.
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+- Nama basis data: `db_pwd_2611500004`
+- Nama tabel: `tbl_kontak_2611500004`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: [Ya]
+- Jumlah record saat pemeriksaan: [7]
+- Record yang tersedia untuk pengujian: [3]
+**Hasil pemeriksaan:**
+- Basis data tersedia: [Ya/]
+- Tabel kontak tersedia: [Ya/]
+- Struktur atribut sesuai: [Ya]
+- Primary key dan `AUTO_INCREMENT` sesuai: [Ya]
+- Record kontak tersedia: [Ya]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual basis data, struktur tabel, dan record yang tersedia.]
+**Status pemeriksaan:** [Berhasil]
+**Catatan kendala:** ["Tidak ada".]
