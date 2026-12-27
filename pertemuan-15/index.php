@@ -93,6 +93,43 @@ if (isset($_GET["id"])) {
 			header("Location: index.php#contact");
 			exit;
 			}
+
+			// P15: Memvalidasi primary key sebelum proses DELETE.
+			if ($aksiForm === "hapus") {
+			$idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
+			$idHapus = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
+			if ($idHapus === false) {
+			$_SESSION["form_errors"] = ["ID data tidak valid. Penghapusan tidak dapat dilakukan."];
+			unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+			} else {
+			// Proses DELETE ditambahkan pada bagian E.
+			$sqlDelete = "DELETE FROM tbl_kontak_2611500004 WHERE id = ?";
+			$stmtDelete = mysqli_prepare($koneksi, $sqlDelete);
+			if (!$stmtDelete) {
+			$_SESSION["form_errors"] = ["Kueri DELETE gagal disiapkan."];
+			unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+			} else {
+			mysqli_stmt_bind_param($stmtDelete, "i", $idHapus);
+			if (mysqli_stmt_execute($stmtDelete)) {
+				if (mysqli_stmt_affected_rows($stmtDelete) === 1) {
+			$_SESSION["status_validasi"] = "Data berhasil dihapus.";
+			unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+			} else {
+			$_SESSION["form_errors"] = ["Data tidak ditemukan atau tidak ada data yang dihapus."];
+			unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+			}
+			} else {
+			$_SESSION["form_errors"] = ["Penghapusan data gagal dijalankan."];
+			unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+			}
+			mysqli_stmt_close($stmtDelete);
+			}
+
+			}
+			header("Location: index.php#contact");
+			exit;
+			}
+
 			// P14: Memvalidasi primary key sebelum proses UPDATE.
 			if ($aksiForm === "update") {
 			$idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
@@ -105,6 +142,9 @@ if (isset($_GET["id"])) {
 			exit;
 			}
 			}
+
+
+
 
 			// Mengambil data teks dari formulir tambah maupun edit
 				$nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
@@ -569,10 +609,21 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 <?php if (count($dataKontak) > 0): ?>
 <!-- Perulangan foreach untuk menampilkan data kontak. -->
 <?php foreach ($dataKontak as $data): ?>
-<section>
+ <section>
+ <!-- P13/P15-->
+ <div class="aksi-data">
+ <a class="btn-edit" href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a>
+ <form action="index.php" method="post"
+ onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');">
+ <input type="hidden" name="aksi" value="hapus" />
+ <input type="hidden" name="id" value="<?= bersihkan($data["id"]); ?>" />
+ <button class="btn-delete" type="submit">Delete</button>
+ </form>
+ </div>
+
 <!-- Data kontak ditampilkan di sini. -->
  <!-- P13 -->
-<p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
+
 <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
 <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
 <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
